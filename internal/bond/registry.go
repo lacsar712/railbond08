@@ -14,6 +14,7 @@ func NewSectionRegistry() *SectionRegistry {
 
 func (r *SectionRegistry) Put(key, val string) {
 	r.mu.Lock()
+	defer r.mu.Unlock()
 	r.m[key] = val
 }
 
